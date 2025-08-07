@@ -4,7 +4,6 @@ import Image from 'next/image';
 import gift from '../../public/gift.jpeg';
 import { useEffect } from 'react';
 
-// Вставим Canvas Confetti
 export default function Gift() {
   useEffect(() => {
     import('canvas-confetti').then((confetti) => {
@@ -31,7 +30,7 @@ export default function Gift() {
   return (
     <div style={{
       backgroundColor: 'burlywood',
-      height: '100vh',
+      minHeight: '100vh',
       width: '100%',
       display: 'flex',
       flexDirection: 'column',
@@ -40,18 +39,26 @@ export default function Gift() {
       color: 'white',
       textAlign: 'center',
       padding: '20px',
+      boxSizing: 'border-box',
       position: 'relative',
       overflow: 'hidden',
     }}>
-      <Image 
-        src={gift} 
-        alt="Подарок" 
-        width={420}
-        height={'auto'}
-        style={{ marginBottom: '20px', borderRadius: '12px' }}
-      />
+      <div style={{ width: '100%', maxWidth: '420px' }}>
+        <Image 
+          src={gift} 
+          alt="Подарок" 
+          layout="responsive"
+          style={{ borderRadius: '12px', width: '100%', height: 'auto' }}
+        />
+      </div>
 
-      <p style={{ fontSize: '24px', fontWeight: 'bold', maxWidth: '600px' }}>
+      <p style={{
+        fontSize: '20px',
+        fontWeight: 'bold',
+        maxWidth: '600px',
+        marginTop: '20px',
+        lineHeight: '1.4',
+      }}>
         Ваш подарок — <em>великий русский писатель</em> Антон Павлович Чехов — уже готов к встрече с вами,<br />
         но прибудет сразу после отпуска.
       </p>

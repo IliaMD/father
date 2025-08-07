@@ -30,7 +30,7 @@ export default function Home() {
         textAlign: 'center'
       }}>
         <h1 style={{
-          fontSize: '32px',
+          fontSize: '28px',
           marginBottom: '20px',
           color: 'darkblue'
         }}>
